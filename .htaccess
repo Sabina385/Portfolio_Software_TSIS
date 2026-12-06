@@ -1,0 +1,27 @@
+# ---- HTTPS only (works behind the InfinityFree proxy without a redirect loop) ----
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ---- UTF-8 for Kazakh / Cyrillic text ----
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg
+
+# ---- No directory listing, no access to repository / docs files ----
+Options -Indexes
+<FilesMatch "\.(md|mmd|puml|json|txt|log|zip)$">
+  Require all denied
+</FilesMatch>
+
+# ---- Security headers (applied only if the host has mod_headers) ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
+</IfModule>
+
+# ---- Friendly 404 ----
+ErrorDocument 404 /404.html
