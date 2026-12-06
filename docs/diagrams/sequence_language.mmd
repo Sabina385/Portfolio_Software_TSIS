@@ -1,0 +1,19 @@
+%% Sequence diagram — switching the language
+sequenceDiagram
+  actor U as Visitor
+  participant B as Language button (ҚАЗ/РУС/ENG)
+  participant M as main.js
+  participant C as content.js / projects.js
+  participant LS as localStorage
+  participant D as DOM
+  U->>B: click "ENG"
+  B->>M: click handler
+  M->>D: remember current section and its offset
+  M->>C: read CONTENT.en, PROJECTS[*].en, SEMESTERS col 3
+  M->>D: set html lang="en", title, meta description
+  M->>D: fill every [data-i18n], aria-label, alt
+  M->>D: rebuild hobbies, projects, subjects, activities, plans, ticker
+  M->>D: scroll back so the same section stays in place
+  M->>LS: save "sabina-lang" = en (try/catch)
+  M->>D: history.replaceState(?lang=en)
+  D-->>U: page shown in English

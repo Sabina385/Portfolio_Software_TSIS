@@ -1,0 +1,13 @@
+%% Sitemap — one-page site, sections reached from the top menu
+flowchart TD
+  H["index.html<br/>(one page, ?lang=kk|ru|en)"]
+  H --> C["#home · Cover<br/>name, photo, contacts"]
+  H --> A["#about · About me<br/>full name, story, skills"]
+  H --> HB["#hobbies-sec · Hobbies<br/>6 flip cards"]
+  H --> P["#projects · Projects"]
+  P --> V["Project viewer (dialog)<br/>#movieclub · #bookshop · #university"]
+  H --> E["#education · Education<br/>KBTU, school, subjects by semester"]
+  H --> AC["#activities · Activities"]
+  H --> PL["#plans · Future plans<br/>carousel"]
+  H --> CT["#contact · Contact + privacy"]
+  H -.-> NF["404.html"]

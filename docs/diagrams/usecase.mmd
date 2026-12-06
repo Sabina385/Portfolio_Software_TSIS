@@ -1,0 +1,17 @@
+%% Use-case view (drawn as a flowchart; Mermaid has no native use-case diagram)
+flowchart LR
+  V(("Visitor<br/>teacher / recruiter / classmate"))
+  O(("Owner<br/>Sabina"))
+  subgraph Site["Personal website"]
+    U1(["Read intro & full name"])
+    U2(["Switch language KK / RU / EN"])
+    U3(["Browse education & subjects"])
+    U4(["Open a project, flip screenshots"])
+    U5(["Read hobbies, activities, plans"])
+    U6(["Contact via Telegram / GitHub"])
+    U7(["Toggle dark mode"])
+    U8(["Update content in content.js"])
+    U9(["Deploy to InfinityFree"])
+  end
+  V --- U1 & U2 & U3 & U4 & U5 & U6 & U7
+  O --- U8 & U9

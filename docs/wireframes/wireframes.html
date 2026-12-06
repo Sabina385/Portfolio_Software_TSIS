@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Low-fidelity wireframes</title>
+<style>
+body{margin:0;font:13px Arial,sans-serif;color:#333;background:#fff;display:flex;gap:40px;padding:24px;align-items:flex-start}
+.dev{border:2px solid #333;border-radius:10px;padding:10px;background:#fafafa}
+.dev h2{font-size:14px;margin:0 0 8px}
+.b{border:1.5px dashed #666;border-radius:6px;padding:6px;margin:6px 0;background:#fff;position:relative}
+.g{display:grid;gap:6px}.c2{grid-template-columns:1.4fr .6fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c2e{grid-template-columns:1fr 1fr}
+.x{background:repeating-linear-gradient(45deg,#eee 0 6px,#fff 6px 12px);min-height:40px;display:grid;place-items:center}
+.t{font-weight:bold}.s{color:#777;font-size:11px}
+</style></head><body>
+<div class="dev" style="width:620px"><h2>Desktop ≥1000 px</h2>
+ <div class="b g" style="grid-template-columns:auto 1fr auto auto;align-items:center"><span class="t">Sabina ✦</span><span class="s" style="text-align:center">About · Hobbies · Projects · Education · Activities · Plans · Contact</span><span>☾</span><span>ҚАЗ|РУС|ENG</span></div>
+ <div class="b"><div class="s">Cover slide</div><div class="g c2"><div><div class="x" style="min-height:60px">BIG WORD “PORTFOLIO”</div><div class="s">handwritten name · contact icons</div></div><div class="x" style="min-height:120px">photo (arch)</div></div></div>
+ <div class="b x" style="min-height:24px">running ticker</div>
+ <div class="b"><div class="s">About me</div><div class="g c2"><div><div class="t">Hi everyone! · My name is …</div><div class="s">3 paragraphs</div></div><div class="x" style="min-height:70px">picture + skills chips</div></div></div>
+ <div class="b x" style="min-height:18px">flower strip</div>
+ <div class="b"><div class="s">Hobbies — 6 flip cards</div><div class="g c3"><div class="x">card</div><div class="x">card</div><div class="x">card</div><div class="x">card</div><div class="x">card</div><div class="x">card</div></div></div>
+ <div class="b"><div class="s">Projects — 3 cards → viewer dialog</div><div class="g c3"><div class="x" style="min-height:60px">screenshot</div><div class="x">screenshot</div><div class="x">placeholder</div></div></div>
+ <div class="b"><div class="s">Education — 2 cards + semester tabs + subject list</div><div class="g c2e"><div class="x">KBTU</div><div class="x">School №8</div></div><div class="s">[2026–27][2024–25]… tabs</div><div class="g c2e"><div class="x" style="min-height:20px">subject</div><div class="x" style="min-height:20px">subject</div></div></div>
+ <div class="b"><div class="s">Activities — 4 cards</div><div class="g c4"><div class="x">1</div><div class="x">2</div><div class="x">3</div><div class="x">4</div></div></div>
+ <div class="b"><div class="s">Plans — carousel ‹ card card › · dots</div><div class="x">card</div></div>
+ <div class="b"><div class="s">Contact — headline + links + privacy (details)</div></div>
+ <div class="b">Project viewer (modal): <span class="s">left: tabs + screenshot + ‹ › · right: title, meta, toggle “on screen / under the hood”, data map, repo link</span></div>
+</div>
+<div class="dev" style="width:220px"><h2>Mobile 360 px</h2>
+ <div class="b g" style="grid-template-columns:auto 1fr auto auto;align-items:center"><span class="t">Sabina</span><span></span><span>☾ ҚАЗ|РУС|ENG</span><span>☰</span></div>
+ <div class="b"><div class="x" style="min-height:90px">photo</div><div class="x">PORTFOLIO</div><div class="s">name · icons (wrap)</div></div>
+ <div class="b x" style="min-height:16px">ticker</div>
+ <div class="b"><div class="t">About</div><div class="s">text then picture</div></div>
+ <div class="b"><div class="s">Hobbies 2 columns</div><div class="g c2e"><div class="x">c</div><div class="x">c</div><div class="x">c</div><div class="x">c</div></div></div>
+ <div class="b"><div class="s">Projects 1 column</div><div class="x">card</div><div class="x">card</div></div>
+ <div class="b"><div class="s">Education 1 column</div><div class="x">card</div><div class="x">subjects</div></div>
+ <div class="b"><div class="s">Plans: swipe carousel</div><div class="x">card</div></div>
+ <div class="b"><div class="s">Contact</div></div>
+ <div class="b"><div class="s">☰ opens a dropdown with 7 links</div></div>
+</div>
+</body></html>

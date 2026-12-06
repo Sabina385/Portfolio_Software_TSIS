@@ -1,0 +1,54 @@
+%% Component / class diagram — static front-end, no backend
+classDiagram
+  direction LR
+  class index_html {
+    semantic sections
+    data-i18n keys
+    viewer dialog
+  }
+  class style_css {
+    CSS variables (light/dark)
+    responsive breakpoints 1000/760/440
+    prefers-reduced-motion
+  }
+  class content_js {
+    CONTENT[kk|ru|en]
+    SEMESTERS
+    HOBBIES
+    ACTIVITIES
+    PLAN_STEPS
+  }
+  class projects_js {
+    PROJECTS[id,name,url,screens,entities]
+  }
+  class main_js {
+    render(lang)
+    renderSems()
+    fillViewer(id) / showScreen()
+    goPlan(i)
+    setTheme(dark)
+    esc(text)
+  }
+  class Browser_Storage {
+    sabina-lang
+    sabina-theme
+  }
+  class img {
+    sabina.jpg
+    screenshots *.jpg
+    flowers.svg
+  }
+  class htaccess {
+    HTTPS redirect
+    security headers
+    404 page
+  }
+  index_html --> style_css : link
+  index_html --> content_js : script 1
+  index_html --> projects_js : script 2
+  index_html --> main_js : script 3
+  main_js ..> content_js : reads text
+  main_js ..> projects_js : reads projects
+  main_js ..> Browser_Storage : saves choice
+  main_js ..> img : shows
+  htaccess ..> index_html : served by InfinityFree (Apache)
