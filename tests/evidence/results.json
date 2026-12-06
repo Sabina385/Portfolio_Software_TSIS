@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "base": "http://127.0.0.1:8000",
+    "browser": "Chromium (Google Chrome) via Playwright",
+    "date": "2026-12-06 16:36",
+    "passed": 20,
+    "total": 20
+  },
+  "results": [
+    {
+      "id": "T01",
+      "title": "Navigation: every menu link reaches its section",
+      "covers": "FR-02, AC-02",
+      "result": "PASS",
+      "detail": "7 links, missing targets: none, all scrolled into view: True",
+      "evidence": null
+    },
+    {
+      "id": "T02",
+      "title": "Language KK: all texts, <html lang>, title and description switch",
+      "covers": "FR-01, FR-09, NFR-06, AC-01",
+      "result": "PASS",
+      "detail": "lang=kk, menu='Мен туралы', empty text nodes=0, title='Сабина Селиханова — портфолио'",
+      "evidence": "lang_kk.png"
+    },
+    {
+      "id": "T03",
+      "title": "Language RU: all texts, <html lang>, title and description switch",
+      "covers": "FR-01, FR-09, NFR-06, AC-01",
+      "result": "PASS",
+      "detail": "lang=ru, menu='Обо мне', empty text nodes=0, title='Сабина Селиханова — портфолио'",
+      "evidence": "lang_ru.png"
+    },
+    {
+      "id": "T04",
+      "title": "Language EN: all texts, <html lang>, title and description switch",
+      "covers": "FR-01, FR-09, NFR-06, AC-01",
+      "result": "PASS",
+      "detail": "lang=en, menu='About', empty text nodes=0, title='Sabina Selikhanova — portfolio'",
+      "evidence": "lang_en.png"
+    },
+    {
+      "id": "T05",
+      "title": "Language switch keeps the visitor in place and is remembered",
+      "covers": "FR-01, AC-01",
+      "result": "PASS",
+      "detail": "section shift after switching RU→EN = 0px; language after reload = en",
+      "evidence": null
+    },
+    {
+      "id": "T06",
+      "title": "Mobile 360 px: no horizontal scroll, burger menu opens and closes",
+      "covers": "FR-02, NFR-01, AC-03",
+      "result": "PASS",
+      "detail": "scrollWidth=360, burger visible=True, menu opened=True, closed after choice=True",
+      "evidence": "mobile_360.png"
+    },
+    {
+      "id": "T07",
+      "title": "Tablet 768 px and desktop 1366 px: no horizontal scroll",
+      "covers": "NFR-01, AC-03",
+      "result": "PASS",
+      "detail": "768px → scrollWidth 768, 1366px → scrollWidth 1366",
+      "evidence": "desktop_1366.png"
+    },
+    {
+      "id": "T08",
+      "title": "Links: external links use HTTPS, every anchor exists, contact and project links are correct",
+      "covers": "FR-07, FR-08, NFR-04, AC-07",
+      "result": "PASS",
+      "detail": "6 external (non-HTTPS: none), 11 anchors (broken: none), project repos: 3",
+      "evidence": null
+    },
+    {
+      "id": "T09",
+      "title": "Assets: every image, script, style and screenshot loads (no 404)",
+      "covers": "NFR-04, AC-07",
+      "result": "PASS",
+      "detail": "16 files checked, failed: none, broken <img>: none",
+      "evidence": null
+    },
+    {
+      "id": "T10",
+      "title": "Accessibility: alt text, one h1, named buttons/links, skip link, lang on language buttons",
+      "covers": "NFR-03, AC-08",
+      "result": "PASS",
+      "detail": "{\"noAlt\": 0, \"h1\": 1, \"btnNoName\": 0, \"linkNoName\": 0, \"skip\": true, \"langs\": true}",
+      "evidence": null
+    },
+    {
+      "id": "T11",
+      "title": "Keyboard: skip link, open project with Enter, arrows switch screens, Esc closes and returns focus",
+      "covers": "NFR-03, FR-05, AC-05, AC-08",
+      "result": "PASS",
+      "detail": "skip link visible=True, viewer opened=True, focus trapped=True, counter after → = '2 / 5', closed=True, focus back on 'bookshop'",
+      "evidence": null
+    },
+    {
+      "id": "T12",
+      "title": "Project viewer: screen tabs and 'under the hood' data map work",
+      "covers": "FR-05, AC-05",
+      "result": "PASS",
+      "detail": "screenshot shown: img/movie-movie.jpg, highlighted data entities: 5",
+      "evidence": "viewer.png"
+    },
+    {
+      "id": "T13",
+      "title": "Subjects: semester tabs switch the list; English A2 removed as requested",
+      "covers": "FR-04, AC-04",
+      "result": "PASS",
+      "detail": "current semester: 6 subjects, 2024–25 fall: 5 subjects, LAN1196 present: False",
+      "evidence": null
+    },
+    {
+      "id": "T14",
+      "title": "Dark mode toggle works and is remembered after reload",
+      "covers": "FR-10, AC-09",
+      "result": "PASS",
+      "detail": "dark after reload = True",
+      "evidence": "dark_mode.png"
+    },
+    {
+      "id": "T15",
+      "title": "Graceful failure: blocked localStorage and an unknown #hash do not break the page; missing page returns 404",
+      "covers": "NFR-05, AC-10",
+      "result": "PASS",
+      "detail": "new JS errors: 0, menu rendered: 'Обо мне', unknown page status: 404 (custom 404.html on InfinityFree via .htaccess)",
+      "evidence": null
+    },
+    {
+      "id": "T16",
+      "title": "Reduced motion: animations switch off when the OS asks for less motion",
+      "covers": "NFR-03, AC-08",
+      "result": "PASS",
+      "detail": "ticker animation-name = none",
+      "evidence": null
+    },
+    {
+      "id": "T17",
+      "title": "UTF-8 and Kazakh letters render",
+      "covers": "NFR-06, AC-01",
+      "result": "PASS",
+      "detail": "charset=UTF-8, Kazakh letters found: ІіғҚқңүұәө",
+      "evidence": null
+    },
+    {
+      "id": "T18",
+      "title": "Forms: none by design — contact is via Telegram/GitHub links, so no personal data is collected",
+      "covers": "FR-07, NFR-04, AC-07",
+      "result": "PASS",
+      "detail": "forms=0, inputs=0",
+      "evidence": null
+    },
+    {
+      "id": "T19",
+      "title": "Custom 404 page in three languages",
+      "covers": "NFR-05, AC-10",
+      "result": "PASS",
+      "detail": "404.html shows kk/ru/en text",
+      "evidence": null
+    },
+    {
+      "id": "T20",
+      "title": "No JavaScript errors during all tests",
+      "covers": "NFR-07",
+      "result": "PASS",
+      "detail": "errors: none",
+      "evidence": null
+    }
+  ]
+}
